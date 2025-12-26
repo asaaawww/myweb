@@ -1,0 +1,212 @@
+<html lang="zh-CN"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#6366f1"/><meta name="color-scheme" content="light"/><title>部署指南：把博客发布到线上</title><meta name="description" content="A modern demo blog powered by Torika with custom blocks"/><meta name="keywords" content="torika, static site generator, blog, react"/><meta name="author" content="Torika Team"/><meta property="og:title" content="部署指南：把博客发布到线上"/><meta property="og:description" content="A modern demo blog powered by Torika with custom blocks"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="部署指南：把博客发布到线上"/><meta name="twitter:description" content="A modern demo blog powered by Torika with custom blocks"/><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&lt;text y=&#x27;.9em&#x27; font-size=&#x27;90&#x27;&gt;🚀&lt;/text&gt;&lt;/svg&gt;"/><link rel="stylesheet" href="./css/main.css"/><link rel="stylesheet" href="assets/shuoshuo/shuoshuo.css">
+<style>
+                /* Callout 样式 */
+                .callout { padding: 1rem; margin: 1rem 0; border-radius: 0.5rem; border-left: 4px solid; }
+                .callout-title { font-weight: 600; margin-bottom: 0.5rem; }
+                .callout-info { background: #e0f2fe; border-color: #0284c7; }
+                .callout-warning { background: #fef3c7; border-color: #d97706; }
+                .callout-error { background: #fee2e2; border-color: #dc2626; }
+                .callout-success { background: #dcfce7; border-color: #16a34a; }
+                
+                /* Timeline 样式 */
+                .timeline-block { position: relative; padding-left: 2rem; border-left: 2px solid #e5e7eb; }
+                .timeline-item { position: relative; padding-bottom: 1.5rem; }
+                .timeline-item::before { content: ''; position: absolute; left: -2.35rem; top: 0.25rem; width: 0.75rem; height: 0.75rem; background: #6366f1; border-radius: 50%; }
+                .timeline-date { font-size: 0.875rem; color: #6b7280; }
+                .timeline-title { font-weight: 600; margin: 0.25rem 0; }
+                .timeline-content { color: #4b5563; }
+                
+                /* Tabs 样式 */
+                .tabs-block { margin: 1rem 0; }
+                .tabs-nav { display: flex; border-bottom: 2px solid #e5e7eb; }
+                .tab-button { padding: 0.75rem 1rem; border: none; background: none; cursor: pointer; font-size: 0.875rem; color: #6b7280; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+                .tab-button:hover { color: #374151; }
+                .tab-button.active { color: #6366f1; border-bottom-color: #6366f1; }
+                .tab-panel { display: none; padding: 1rem 0; }
+                .tab-panel.active { display: block; }
+            </style>
+
+                <style id="lazy-load-style">
+                .lazy-wrapper { display:inline-block; position:relative; overflow:hidden; }
+                .lazy-wrapper img { display:block; width:100%; height:auto; transition:opacity .3s ease, filter .3s ease; }
+                .lazy-spinner { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+                .lazy-spinner::after { content:''; width:28px; height:28px; border:3px solid rgba(0,0,0,0.12); border-top-color:#6366f1; border-radius:50%; animation: lazy-spin 0.8s linear infinite; }
+                .lazy-wrapper img.lazy-loading { filter: blur(4px); opacity:0.75; }
+                .lazy-wrapper img.lazy-loaded { filter:none; opacity:1; }
+                @keyframes lazy-spin { to { transform: rotate(360deg); } }
+                </style>
+            
+
+</head><body><div id="app"><div class="layout"><header class="header sticky"><div class="header-content"><div class="site-title"><a href="./index.html"><span class="logo-icon">🚀</span><span class="site-name">Hello Demo</span></a></div><div class="header-right"><nav class="navigation"><ul class="nav-list"><li class="nav-item"><a href="./index.html" class="nav-link">首页</a></li><li class="nav-item"><a href="./about/index.html" class="nav-link">关于</a></li><li class="nav-item"><a href="./archive.html" class="nav-link">归档</a></li><li class="nav-item"><a href="./gallery/index.html" class="nav-link">自定义页面</a></li></ul></nav></div></div></header><main class="main-content"><article class="post"><div class="container"><header class="post-header"><h1 class="post-title">部署指南：把博客发布到线上</h1><div class="post-meta"><span class="meta-item">📅 <!-- -->2023年9月27日</span></div><div class="post-tags"><span class="tag">deployment</span><span class="tag">hosting</span><span class="tag">ci-cd</span></div></header><div class="post-content"><h1>部署指南：把博客发布到线上</h1>
+<p>构建完成后，你需要将博客部署到线上。本文介绍几种常见的部署方式。</p>
+<h2>GitHub Pages</h2>
+<p>最简单的免费托管方案。</p>
+<h3>手动部署</h3>
+<pre><code class="language-bash"># 构建
+torika build
+
+# 推送到 gh-pages 分支
+cd dist
+git init
+git add .
+git commit -m &quot;Deploy&quot;
+git push -f git@github.com:username/repo.git main:gh-pages
+</code></pre>
+<h3>GitHub Actions 自动部署</h3>
+<p>创建 <code>.github/workflows/deploy.yml</code>：</p>
+<pre><code class="language-yaml">name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          
+      - name: Build
+        run: |
+          npm install
+          npm run build
+          
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+</code></pre>
+<h2>Vercel</h2>
+<p>一键部署，自动 HTTPS。</p>
+<ol>
+<li>连接 GitHub 仓库</li>
+<li>设置构建命令：<code>torika build</code></li>
+<li>设置输出目录：<code>dist</code></li>
+<li>点击部署</li>
+</ol>
+<h2>Netlify</h2>
+<p>类似 Vercel，同样简单。</p>
+<pre><code class="language-toml"># netlify.toml
+[build]
+  command = &quot;torika build&quot;
+  publish = &quot;dist&quot;
+</code></pre>
+<h2>自有服务器</h2>
+<p>使用 Nginx 托管：</p>
+<pre><code class="language-nginx">server {
+    listen 80;
+    server_name blog.example.com;
+    root /var/www/blog;
+    
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+    
+    # 缓存静态资源
+    location ~* \.(css|js|png|jpg|gif|ico)$ {
+        expires 30d;
+    }
+}
+</code></pre>
+<h2>域名配置</h2>
+<h3>自定义域名</h3>
+<p>在 <code>dist</code> 目录添加 <code>CNAME</code> 文件：</p>
+<pre><code>blog.yourdomain.com
+</code></pre>
+<h3>DNS 设置</h3>
+<p>添加 CNAME 记录指向托管服务：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>名称</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CNAME</td>
+<td>blog</td>
+<td>username.github.io</td>
+</tr>
+</tbody></table>
+<h2>性能优化</h2>
+<p>部署前的优化建议：</p>
+<ul>
+<li>✅ 启用 Gzip 压缩</li>
+<li>✅ 配置 CDN 加速</li>
+<li>✅ 设置合理的缓存策略</li>
+<li>✅ 优化图片大小</li>
+</ul>
+<p>祝你的博客顺利上线！🚀</p>
+</div><footer class="post-footer"><a href="./archive.html" class="back-link">返回文章列表</a></footer></div></article></main><footer class="footer"><div class="footer-content"><div class="footer-brand"><div class="footer-logo">🚀<!-- --> <!-- -->Hello Demo</div><p class="footer-tagline">探索 Torika 的无限可能</p></div><div class="footer-links"><a href="./index.html">首页</a><a href="./archive.html">归档</a><a href="./about/index.html">关于</a><a href="https://github.com/torika" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="social-links"><a href="https://github.com/torika" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">🐙</a><a href="/about/index.html" class="social-link" title="文档" target="_blank" rel="noopener noreferrer">📡</a></div><div class="footer-bottom"><p class="copyright">© 2025 Hello Demo. Built with Torika<!-- --> · Powered by <a href="https://github.com/torika" target="_blank" rel="noopener noreferrer">Torika</a></p></div></div></footer></div></div><script src="./js/main.js" defer=""></script>
+                <script id="lazy-load-script">(function(){
+                    function init() {
+                        const imgs = document.querySelectorAll('img[data-src]');
+                        if (!imgs || imgs.length === 0) return;
+
+                        function loadImage(img){
+                            const wrapper = img.closest('.lazy-wrapper');
+                            const spinner = wrapper?.querySelector('.lazy-spinner');
+                            const src = img.getAttribute('data-src');
+                            const srcset = img.getAttribute('data-srcset');
+                            if (srcset) img.srcset = srcset;
+                            if (src) img.src = src;
+                            img.classList.remove('lazyload');
+                            img.classList.add('lazy-loading');
+                            function done(){
+                                img.classList.remove('lazy-loading');
+                                img.classList.add('lazy-loaded');
+                                if (spinner) spinner.style.display = 'none';
+                                img.removeAttribute('data-src');
+                                img.removeAttribute('data-srcset');
+                            }
+                            img.addEventListener('load', done, { once: true });
+                            img.addEventListener('error', function(){ if (spinner) spinner.style.display = 'none'; }, { once: true });
+                        }
+
+                        if ('IntersectionObserver' in window) {
+                            const io = new IntersectionObserver((entries)=>{
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        loadImage(entry.target);
+                                        io.unobserve(entry.target);
+                                    }
+                                });
+                            }, { rootMargin: '200px' });
+
+                            imgs.forEach(img => { io.observe(img); });
+                        } else {
+                            imgs.forEach(img => loadImage(img));
+                        }
+                    }
+                    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+                })();</script>
+            
+<script src="assets/shuoshuo/shuoshuo.js" defer></script>
+<script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        document.querySelectorAll('.tabs-block').forEach(function(tabsBlock) {
+                            const buttons = tabsBlock.querySelectorAll('.tab-button');
+                            const panels = tabsBlock.querySelectorAll('.tab-panel');
+                            
+                            buttons.forEach(function(button) {
+                                button.addEventListener('click', function() {
+                                    const tabIndex = this.dataset.tab;
+                                    
+                                    buttons.forEach(b => b.classList.remove('active'));
+                                    panels.forEach(p => p.classList.remove('active'));
+                                    
+                                    this.classList.add('active');
+                                    tabsBlock.querySelector('[data-panel="' + tabIndex + '"]').classList.add('active');
+                                });
+                            });
+                        });
+                    });
+                </script>
+</body></html>

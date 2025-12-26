@@ -1,0 +1,181 @@
+<html lang="zh-CN"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#6366f1"/><meta name="color-scheme" content="light"/><title>主题定制与美化</title><meta name="description" content="A modern demo blog powered by Torika with custom blocks"/><meta name="keywords" content="torika, static site generator, blog, react"/><meta name="author" content="Torika Team"/><meta property="og:title" content="主题定制与美化"/><meta property="og:description" content="A modern demo blog powered by Torika with custom blocks"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="主题定制与美化"/><meta name="twitter:description" content="A modern demo blog powered by Torika with custom blocks"/><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&lt;text y=&#x27;.9em&#x27; font-size=&#x27;90&#x27;&gt;🚀&lt;/text&gt;&lt;/svg&gt;"/><link rel="stylesheet" href="./css/main.css"/><link rel="stylesheet" href="assets/shuoshuo/shuoshuo.css">
+<style>
+                /* Callout 样式 */
+                .callout { padding: 1rem; margin: 1rem 0; border-radius: 0.5rem; border-left: 4px solid; }
+                .callout-title { font-weight: 600; margin-bottom: 0.5rem; }
+                .callout-info { background: #e0f2fe; border-color: #0284c7; }
+                .callout-warning { background: #fef3c7; border-color: #d97706; }
+                .callout-error { background: #fee2e2; border-color: #dc2626; }
+                .callout-success { background: #dcfce7; border-color: #16a34a; }
+                
+                /* Timeline 样式 */
+                .timeline-block { position: relative; padding-left: 2rem; border-left: 2px solid #e5e7eb; }
+                .timeline-item { position: relative; padding-bottom: 1.5rem; }
+                .timeline-item::before { content: ''; position: absolute; left: -2.35rem; top: 0.25rem; width: 0.75rem; height: 0.75rem; background: #6366f1; border-radius: 50%; }
+                .timeline-date { font-size: 0.875rem; color: #6b7280; }
+                .timeline-title { font-weight: 600; margin: 0.25rem 0; }
+                .timeline-content { color: #4b5563; }
+                
+                /* Tabs 样式 */
+                .tabs-block { margin: 1rem 0; }
+                .tabs-nav { display: flex; border-bottom: 2px solid #e5e7eb; }
+                .tab-button { padding: 0.75rem 1rem; border: none; background: none; cursor: pointer; font-size: 0.875rem; color: #6b7280; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+                .tab-button:hover { color: #374151; }
+                .tab-button.active { color: #6366f1; border-bottom-color: #6366f1; }
+                .tab-panel { display: none; padding: 1rem 0; }
+                .tab-panel.active { display: block; }
+            </style>
+
+                <style id="lazy-load-style">
+                .lazy-wrapper { display:inline-block; position:relative; overflow:hidden; }
+                .lazy-wrapper img { display:block; width:100%; height:auto; transition:opacity .3s ease, filter .3s ease; }
+                .lazy-spinner { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+                .lazy-spinner::after { content:''; width:28px; height:28px; border:3px solid rgba(0,0,0,0.12); border-top-color:#6366f1; border-radius:50%; animation: lazy-spin 0.8s linear infinite; }
+                .lazy-wrapper img.lazy-loading { filter: blur(4px); opacity:0.75; }
+                .lazy-wrapper img.lazy-loaded { filter:none; opacity:1; }
+                @keyframes lazy-spin { to { transform: rotate(360deg); } }
+                </style>
+            
+
+</head><body><div id="app"><div class="layout"><header class="header sticky"><div class="header-content"><div class="site-title"><a href="./index.html"><span class="logo-icon">🚀</span><span class="site-name">Hello Demo</span></a></div><div class="header-right"><nav class="navigation"><ul class="nav-list"><li class="nav-item"><a href="./index.html" class="nav-link">首页</a></li><li class="nav-item"><a href="./about/index.html" class="nav-link">关于</a></li><li class="nav-item"><a href="./archive.html" class="nav-link">归档</a></li><li class="nav-item"><a href="./gallery/index.html" class="nav-link">自定义页面</a></li></ul></nav></div></div></header><main class="main-content"><article class="post"><div class="container"><header class="post-header"><h1 class="post-title">主题定制与美化</h1><div class="post-meta"><span class="meta-item">📅 <!-- -->2023年9月25日</span></div><div class="post-tags"><span class="tag">theme</span><span class="tag">css</span><span class="tag">customization</span></div></header><div class="post-content"><h1>主题定制与美化</h1>
+<p>Torika 提供了灵活的主题系统，让你轻松打造独特的博客风格。</p>
+<h2>主题结构</h2>
+<p>一个完整的主题包含：</p>
+<pre><code>my-theme/
+├── src/
+│   ├── components/    # React 组件
+│   ├── styles/        # SCSS 样式
+│   └── index.ts       # 入口文件
+├── static/            # 静态资源
+└── package.json
+</code></pre>
+<h2>自定义样式</h2>
+<h3>修改颜色变量</h3>
+<p>在 <code>_variables.scss</code> 中定义你的配色方案：</p>
+<pre><code class="language-scss">// 主色调
+$primary-color: #3498db;
+$secondary-color: #2ecc71;
+
+// 文字颜色
+$text-color: #333;
+$text-muted: #666;
+
+// 背景色
+$bg-color: #fff;
+$bg-secondary: #f5f5f5;
+</code></pre>
+<h3>响应式设计</h3>
+<p>主题默认支持响应式布局：</p>
+<pre><code class="language-scss">// 移动端
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+}
+
+// 平板
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    max-width: 720px;
+  }
+}
+</code></pre>
+<h2>组件定制</h2>
+<h3>自定义 Header</h3>
+<pre><code class="language-tsx">export const Header: React.FC&lt;HeaderProps&gt; = ({ site }) =&gt; {
+  return (
+    &lt;header className=&quot;site-header&quot;&gt;
+      &lt;h1&gt;{site.title}&lt;/h1&gt;
+      &lt;nav&gt;
+        {/* 导航菜单 */}
+      &lt;/nav&gt;
+    &lt;/header&gt;
+  );
+};
+</code></pre>
+<h2>暗色模式</h2>
+<p>Torika 内置暗色模式支持：</p>
+<pre><code class="language-scss">[data-theme=&quot;dark&quot;] {
+  --bg-color: #1a1a2e;
+  --text-color: #eee;
+  --primary-color: #4fc3f7;
+}
+</code></pre>
+<h2>动画效果</h2>
+<p>添加平滑的过渡动画：</p>
+<pre><code class="language-scss">.post-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &amp;:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+}
+</code></pre>
+<p>发挥创意，打造属于你的独特博客风格！🎨</p>
+</div><footer class="post-footer"><a href="./archive.html" class="back-link">返回文章列表</a></footer></div></article></main><footer class="footer"><div class="footer-content"><div class="footer-brand"><div class="footer-logo">🚀<!-- --> <!-- -->Hello Demo</div><p class="footer-tagline">探索 Torika 的无限可能</p></div><div class="footer-links"><a href="./index.html">首页</a><a href="./archive.html">归档</a><a href="./about/index.html">关于</a><a href="https://github.com/torika" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="social-links"><a href="https://github.com/torika" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">🐙</a><a href="/about/index.html" class="social-link" title="文档" target="_blank" rel="noopener noreferrer">📡</a></div><div class="footer-bottom"><p class="copyright">© 2025 Hello Demo. Built with Torika<!-- --> · Powered by <a href="https://github.com/torika" target="_blank" rel="noopener noreferrer">Torika</a></p></div></div></footer></div></div><script src="./js/main.js" defer=""></script>
+                <script id="lazy-load-script">(function(){
+                    function init() {
+                        const imgs = document.querySelectorAll('img[data-src]');
+                        if (!imgs || imgs.length === 0) return;
+
+                        function loadImage(img){
+                            const wrapper = img.closest('.lazy-wrapper');
+                            const spinner = wrapper?.querySelector('.lazy-spinner');
+                            const src = img.getAttribute('data-src');
+                            const srcset = img.getAttribute('data-srcset');
+                            if (srcset) img.srcset = srcset;
+                            if (src) img.src = src;
+                            img.classList.remove('lazyload');
+                            img.classList.add('lazy-loading');
+                            function done(){
+                                img.classList.remove('lazy-loading');
+                                img.classList.add('lazy-loaded');
+                                if (spinner) spinner.style.display = 'none';
+                                img.removeAttribute('data-src');
+                                img.removeAttribute('data-srcset');
+                            }
+                            img.addEventListener('load', done, { once: true });
+                            img.addEventListener('error', function(){ if (spinner) spinner.style.display = 'none'; }, { once: true });
+                        }
+
+                        if ('IntersectionObserver' in window) {
+                            const io = new IntersectionObserver((entries)=>{
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        loadImage(entry.target);
+                                        io.unobserve(entry.target);
+                                    }
+                                });
+                            }, { rootMargin: '200px' });
+
+                            imgs.forEach(img => { io.observe(img); });
+                        } else {
+                            imgs.forEach(img => loadImage(img));
+                        }
+                    }
+                    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+                })();</script>
+            
+<script src="assets/shuoshuo/shuoshuo.js" defer></script>
+<script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        document.querySelectorAll('.tabs-block').forEach(function(tabsBlock) {
+                            const buttons = tabsBlock.querySelectorAll('.tab-button');
+                            const panels = tabsBlock.querySelectorAll('.tab-panel');
+                            
+                            buttons.forEach(function(button) {
+                                button.addEventListener('click', function() {
+                                    const tabIndex = this.dataset.tab;
+                                    
+                                    buttons.forEach(b => b.classList.remove('active'));
+                                    panels.forEach(p => p.classList.remove('active'));
+                                    
+                                    this.classList.add('active');
+                                    tabsBlock.querySelector('[data-panel="' + tabIndex + '"]').classList.add('active');
+                                });
+                            });
+                        });
+                    });
+                </script>
+</body></html>

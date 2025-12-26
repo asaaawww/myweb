@@ -1,0 +1,105 @@
+<html lang="zh-CN"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#6366f1"/><meta name="color-scheme" content="light"/><title>说说</title><meta name="description" content="A modern demo blog powered by Torika with custom blocks"/><meta name="keywords" content="torika, static site generator, blog, react"/><meta name="author" content="Torika Team"/><meta property="og:title" content="说说"/><meta property="og:description" content="A modern demo blog powered by Torika with custom blocks"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="说说"/><meta name="twitter:description" content="A modern demo blog powered by Torika with custom blocks"/><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&lt;text y=&#x27;.9em&#x27; font-size=&#x27;90&#x27;&gt;🚀&lt;/text&gt;&lt;/svg&gt;"/><link rel="stylesheet" href="./css/main.css"/><link rel="stylesheet" href="assets/shuoshuo/shuoshuo.css">
+<style>
+                /* Callout 样式 */
+                .callout { padding: 1rem; margin: 1rem 0; border-radius: 0.5rem; border-left: 4px solid; }
+                .callout-title { font-weight: 600; margin-bottom: 0.5rem; }
+                .callout-info { background: #e0f2fe; border-color: #0284c7; }
+                .callout-warning { background: #fef3c7; border-color: #d97706; }
+                .callout-error { background: #fee2e2; border-color: #dc2626; }
+                .callout-success { background: #dcfce7; border-color: #16a34a; }
+                
+                /* Timeline 样式 */
+                .timeline-block { position: relative; padding-left: 2rem; border-left: 2px solid #e5e7eb; }
+                .timeline-item { position: relative; padding-bottom: 1.5rem; }
+                .timeline-item::before { content: ''; position: absolute; left: -2.35rem; top: 0.25rem; width: 0.75rem; height: 0.75rem; background: #6366f1; border-radius: 50%; }
+                .timeline-date { font-size: 0.875rem; color: #6b7280; }
+                .timeline-title { font-weight: 600; margin: 0.25rem 0; }
+                .timeline-content { color: #4b5563; }
+                
+                /* Tabs 样式 */
+                .tabs-block { margin: 1rem 0; }
+                .tabs-nav { display: flex; border-bottom: 2px solid #e5e7eb; }
+                .tab-button { padding: 0.75rem 1rem; border: none; background: none; cursor: pointer; font-size: 0.875rem; color: #6b7280; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+                .tab-button:hover { color: #374151; }
+                .tab-button.active { color: #6366f1; border-bottom-color: #6366f1; }
+                .tab-panel { display: none; padding: 1rem 0; }
+                .tab-panel.active { display: block; }
+            </style>
+
+                <style id="lazy-load-style">
+                .lazy-wrapper { display:inline-block; position:relative; overflow:hidden; }
+                .lazy-wrapper img { display:block; width:100%; height:auto; transition:opacity .3s ease, filter .3s ease; }
+                .lazy-spinner { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+                .lazy-spinner::after { content:''; width:28px; height:28px; border:3px solid rgba(0,0,0,0.12); border-top-color:#6366f1; border-radius:50%; animation: lazy-spin 0.8s linear infinite; }
+                .lazy-wrapper img.lazy-loading { filter: blur(4px); opacity:0.75; }
+                .lazy-wrapper img.lazy-loaded { filter:none; opacity:1; }
+                @keyframes lazy-spin { to { transform: rotate(360deg); } }
+                </style>
+            
+
+</head><body><div id="app"><div class="layout"><header class="header sticky"><div class="header-content"><div class="site-title"><a href="./index.html"><span class="logo-icon">🚀</span><span class="site-name">Hello Demo</span></a></div><div class="header-right"><nav class="navigation"><ul class="nav-list"><li class="nav-item"><a href="./index.html" class="nav-link">首页</a></li><li class="nav-item"><a href="./about/index.html" class="nav-link">关于</a></li><li class="nav-item"><a href="./archive.html" class="nav-link">归档</a></li><li class="nav-item"><a href="./gallery/index.html" class="nav-link">自定义页面</a></li></ul></nav></div></div></header><main class="main-content"><div><div class="page"><div class="container"><header class="page-header"><h1 class="page-title">说说</h1><p class="shuoshuo-count">共 <!-- -->10<!-- --> 条说说</p></header><div class="shuoshuo-page"><div class="shuoshuo-container"><div class="shuoshuo-list-wrapper"><ul class="shuoshuo-list"><li class="shuoshuo-item" data-id="1"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月15日 18:30</span></div></div><div class="shuoshuo-content">今天天气真好！阳光明媚，心情也跟着好起来了。</div><div class="shuoshuo-images"><span class="lazy-wrapper" style="display:inline-block;position:relative;overflow:hidden"><img alt="" loading="lazy" data-src="https://picsum.photos/400/300?random=1" src="./loading.gif" class="lazyload"/><span class="lazy-spinner" aria-hidden="true"></span></span></div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->日常</span><span class="shuoshuo-tag">#<!-- -->心情</span></div><span class="shuoshuo-location">北京</span><span class="shuoshuo-mood">开心</span></div></li><li class="shuoshuo-item" data-id="2"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月15日 00:45</span></div></div><div class="shuoshuo-content">刚刚学会了一个新的 CSS 技巧，真的很实用！分享给大家：使用 :has() 选择器可以实现很多以前需要 JavaScript 才能做到的效果。</div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->技术</span><span class="shuoshuo-tag">#<!-- -->CSS</span><span class="shuoshuo-tag">#<!-- -->分享</span></div><span class="shuoshuo-mood">兴奋</span></div></li><li class="shuoshuo-item" data-id="3"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月13日 22:20</span></div></div><div class="shuoshuo-content">周末和朋友们一起去爬山，虽然很累但是很开心。山顶的风景真的很美！</div><div class="shuoshuo-images"><span class="lazy-wrapper" style="display:inline-block;position:relative;overflow:hidden"><img alt="" loading="lazy" data-src="https://picsum.photos/400/300?random=2" src="./loading.gif" class="lazyload"/><span class="lazy-spinner" aria-hidden="true"></span></span><span class="lazy-wrapper" style="display:inline-block;position:relative;overflow:hidden"><img alt="" loading="lazy" data-src="https://picsum.photos/400/300?random=3" src="./loading.gif" class="lazyload"/><span class="lazy-spinner" aria-hidden="true"></span></span></div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->生活</span><span class="shuoshuo-tag">#<!-- -->运动</span><span class="shuoshuo-tag">#<!-- -->朋友</span></div><span class="shuoshuo-location">香山</span><span class="shuoshuo-mood">满足</span></div></li><li class="shuoshuo-item" data-id="4"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月13日 04:15</span></div></div><div class="shuoshuo-content">今天读了一本很棒的书《代码整洁之道》，里面的一些观点让我受益匪浅。好的代码不仅仅是能运行，更要易读、易维护。</div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->读书</span><span class="shuoshuo-tag">#<!-- -->编程</span><span class="shuoshuo-tag">#<!-- -->思考</span></div><span class="shuoshuo-mood">思考</span></div></li><li class="shuoshuo-item" data-id="5"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月12日 03:30</span></div></div><div class="shuoshuo-content">第一次尝试做蛋糕，虽然卖相不太好，但是味道还不错！下次要再接再厉。</div><div class="shuoshuo-images"><span class="lazy-wrapper" style="display:inline-block;position:relative;overflow:hidden"><img alt="" loading="lazy" data-src="https://picsum.photos/400/300?random=4" src="./loading.gif" class="lazyload"/><span class="lazy-spinner" aria-hidden="true"></span></span></div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->烘焙</span><span class="shuoshuo-tag">#<!-- -->生活</span><span class="shuoshuo-tag">#<!-- -->尝试</span></div><span class="shuoshuo-location">家里</span><span class="shuoshuo-mood">成就感</span></div></li><li class="shuoshuo-item" data-id="6"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月11日 02:45</span></div></div><div class="shuoshuo-content">今天的夕阳特别美，忍不住拍了好多照片。有时候停下脚步欣赏身边的美景，会发现生活其实很美好。</div><div class="shuoshuo-images"><span class="lazy-wrapper" style="display:inline-block;position:relative;overflow:hidden"><img alt="" loading="lazy" data-src="https://picsum.photos/400/300?random=5" src="./loading.gif" class="lazyload"/><span class="lazy-spinner" aria-hidden="true"></span></span><span class="lazy-wrapper" style="display:inline-block;position:relative;overflow:hidden"><img alt="" loading="lazy" data-src="https://picsum.photos/400/300?random=6" src="./loading.gif" class="lazyload"/><span class="lazy-spinner" aria-hidden="true"></span></span><span class="lazy-wrapper" style="display:inline-block;position:relative;overflow:hidden"><img alt="" loading="lazy" data-src="https://picsum.photos/400/300?random=7" src="./loading.gif" class="lazyload"/><span class="lazy-spinner" aria-hidden="true"></span></span></div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->摄影</span><span class="shuoshuo-tag">#<!-- -->夕阳</span><span class="shuoshuo-tag">#<!-- -->感悟</span></div><span class="shuoshuo-mood">平静</span></div></li><li class="shuoshuo-item" data-id="7"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月10日 05:00</span></div></div><div class="shuoshuo-content">参加了一个技术分享会，听到了很多有趣的想法。技术社区的氛围真的很棒，大家都很乐于分享。</div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->技术</span><span class="shuoshuo-tag">#<!-- -->分享会</span><span class="shuoshuo-tag">#<!-- -->学习</span></div><span class="shuoshuo-location">会议中心</span><span class="shuoshuo-mood">充实</span></div></li><li class="shuoshuo-item" data-id="8"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月8日 23:20</span></div></div><div class="shuoshuo-content">雨天在家整理代码，发现了一些可以优化的地方。重构代码的过程虽然繁琐，但看到最终的结果还是很有成就感的。</div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->编程</span><span class="shuoshuo-tag">#<!-- -->重构</span><span class="shuoshuo-tag">#<!-- -->雨天</span></div><span class="shuoshuo-mood">专注</span></div></li><li class="shuoshuo-item" data-id="9"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月8日 03:45</span></div></div><div class="shuoshuo-content">和家人一起吃晚饭，聊了很多有趣的话题。家人的陪伴总是最温暖的。</div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->家庭</span><span class="shuoshuo-tag">#<!-- -->温馨</span><span class="shuoshuo-tag">#<!-- -->晚餐</span></div><span class="shuoshuo-location">家里</span><span class="shuoshuo-mood">温暖</span></div></li><li class="shuoshuo-item" data-id="10"><div class="shuoshuo-header"><div class="shuoshuo-meta"><span class="shuoshuo-date">2024年1月2日 17:00</span></div></div><div class="shuoshuo-content">新年的第一个工作日，给自己定了一些小目标。希望今年能够在技术和生活上都有所进步！</div><div class="shuoshuo-footer"><div class="shuoshuo-tags"><span class="shuoshuo-tag">#<!-- -->新年</span><span class="shuoshuo-tag">#<!-- -->目标</span><span class="shuoshuo-tag">#<!-- -->计划</span></div><span class="shuoshuo-mood">期待</span></div></li></ul></div></div><script type="application/json" id="shuoshuo-data">{"total":10,"pageSize":10,"data":[{"id":"1","content":"今天天气真好！阳光明媚，心情也跟着好起来了。","date":"2024-01-15T10:30:00Z","images":["https://picsum.photos/400/300?random=1"],"tags":["日常","心情"],"location":"北京","mood":"开心"},{"id":"2","content":"刚刚学会了一个新的 CSS 技巧，真的很实用！分享给大家：使用 :has() 选择器可以实现很多以前需要 JavaScript 才能做到的效果。","date":"2024-01-14T16:45:00Z","tags":["技术","CSS","分享"],"mood":"兴奋"},{"id":"3","content":"周末和朋友们一起去爬山，虽然很累但是很开心。山顶的风景真的很美！","date":"2024-01-13T14:20:00Z","images":["https://picsum.photos/400/300?random=2","https://picsum.photos/400/300?random=3"],"tags":["生活","运动","朋友"],"location":"香山","mood":"满足"},{"id":"4","content":"今天读了一本很棒的书《代码整洁之道》，里面的一些观点让我受益匪浅。好的代码不仅仅是能运行，更要易读、易维护。","date":"2024-01-12T20:15:00Z","tags":["读书","编程","思考"],"mood":"思考"},{"id":"5","content":"第一次尝试做蛋糕，虽然卖相不太好，但是味道还不错！下次要再接再厉。","date":"2024-01-11T19:30:00Z","images":["https://picsum.photos/400/300?random=4"],"tags":["烘焙","生活","尝试"],"location":"家里","mood":"成就感"},{"id":"6","content":"今天的夕阳特别美，忍不住拍了好多照片。有时候停下脚步欣赏身边的美景，会发现生活其实很美好。","date":"2024-01-10T18:45:00Z","images":["https://picsum.photos/400/300?random=5","https://picsum.photos/400/300?random=6","https://picsum.photos/400/300?random=7"],"tags":["摄影","夕阳","感悟"],"mood":"平静"},{"id":"7","content":"参加了一个技术分享会，听到了很多有趣的想法。技术社区的氛围真的很棒，大家都很乐于分享。","date":"2024-01-09T21:00:00Z","tags":["技术","分享会","学习"],"location":"会议中心","mood":"充实"},{"id":"8","content":"雨天在家整理代码，发现了一些可以优化的地方。重构代码的过程虽然繁琐，但看到最终的结果还是很有成就感的。","date":"2024-01-08T15:20:00Z","tags":["编程","重构","雨天"],"mood":"专注"},{"id":"9","content":"和家人一起吃晚饭，聊了很多有趣的话题。家人的陪伴总是最温暖的。","date":"2024-01-07T19:45:00Z","tags":["家庭","温馨","晚餐"],"location":"家里","mood":"温暖"},{"id":"10","content":"新年的第一个工作日，给自己定了一些小目标。希望今年能够在技术和生活上都有所进步！","date":"2024-01-02T09:00:00Z","tags":["新年","目标","计划"],"mood":"期待"}]}</script></div></div></div></div></main><footer class="footer"><div class="footer-content"><div class="footer-brand"><div class="footer-logo">🚀<!-- --> <!-- -->Hello Demo</div><p class="footer-tagline">探索 Torika 的无限可能</p></div><div class="footer-links"><a href="./index.html">首页</a><a href="./archive.html">归档</a><a href="./about/index.html">关于</a><a href="https://github.com/torika" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="social-links"><a href="https://github.com/torika" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">🐙</a><a href="/about/index.html" class="social-link" title="文档" target="_blank" rel="noopener noreferrer">📡</a></div><div class="footer-bottom"><p class="copyright">© 2025 Hello Demo. Built with Torika<!-- --> · Powered by <a href="https://github.com/torika" target="_blank" rel="noopener noreferrer">Torika</a></p></div></div></footer></div></div><script src="./js/main.js" defer=""></script>
+                <script id="lazy-load-script">(function(){
+                    function init() {
+                        const imgs = document.querySelectorAll('img[data-src]');
+                        if (!imgs || imgs.length === 0) return;
+
+                        function loadImage(img){
+                            const wrapper = img.closest('.lazy-wrapper');
+                            const spinner = wrapper?.querySelector('.lazy-spinner');
+                            const src = img.getAttribute('data-src');
+                            const srcset = img.getAttribute('data-srcset');
+                            if (srcset) img.srcset = srcset;
+                            if (src) img.src = src;
+                            img.classList.remove('lazyload');
+                            img.classList.add('lazy-loading');
+                            function done(){
+                                img.classList.remove('lazy-loading');
+                                img.classList.add('lazy-loaded');
+                                if (spinner) spinner.style.display = 'none';
+                                img.removeAttribute('data-src');
+                                img.removeAttribute('data-srcset');
+                            }
+                            img.addEventListener('load', done, { once: true });
+                            img.addEventListener('error', function(){ if (spinner) spinner.style.display = 'none'; }, { once: true });
+                        }
+
+                        if ('IntersectionObserver' in window) {
+                            const io = new IntersectionObserver((entries)=>{
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        loadImage(entry.target);
+                                        io.unobserve(entry.target);
+                                    }
+                                });
+                            }, { rootMargin: '200px' });
+
+                            imgs.forEach(img => { io.observe(img); });
+                        } else {
+                            imgs.forEach(img => loadImage(img));
+                        }
+                    }
+                    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+                })();</script>
+            
+<script src="assets/shuoshuo/shuoshuo.js" defer></script>
+<script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        document.querySelectorAll('.tabs-block').forEach(function(tabsBlock) {
+                            const buttons = tabsBlock.querySelectorAll('.tab-button');
+                            const panels = tabsBlock.querySelectorAll('.tab-panel');
+                            
+                            buttons.forEach(function(button) {
+                                button.addEventListener('click', function() {
+                                    const tabIndex = this.dataset.tab;
+                                    
+                                    buttons.forEach(b => b.classList.remove('active'));
+                                    panels.forEach(p => p.classList.remove('active'));
+                                    
+                                    this.classList.add('active');
+                                    tabsBlock.querySelector('[data-panel="' + tabIndex + '"]').classList.add('active');
+                                });
+                            });
+                        });
+                    });
+                </script>
+</body></html>

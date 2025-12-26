@@ -1,0 +1,174 @@
+/**
+ * 说说插件默认样式
+ */
+
+.shuoshuo-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.shuoshuo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.shuoshuo-item {
+    background: var(--shuoshuo-bg, #fff);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.shuoshuo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.shuoshuo-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.shuoshuo-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.shuoshuo-meta {
+    flex: 1;
+}
+
+.shuoshuo-author {
+    font-weight: 600;
+    color: var(--shuoshuo-author-color, #333);
+}
+
+.shuoshuo-date {
+    font-size: 0.85em;
+    color: var(--shuoshuo-date-color, #999);
+}
+
+.shuoshuo-content {
+    line-height: 1.8;
+    color: var(--shuoshuo-content-color, #444);
+    word-break: break-word;
+}
+
+.shuoshuo-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.shuoshuo-images img {
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.shuoshuo-images img:hover {
+    transform: scale(1.02);
+}
+
+.shuoshuo-footer {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--shuoshuo-border-color, #eee);
+}
+
+.shuoshuo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.shuoshuo-tag {
+    font-size: 0.8em;
+    padding: 2px 8px;
+    background: var(--shuoshuo-tag-bg, #f0f0f0);
+    color: var(--shuoshuo-tag-color, #666);
+    border-radius: 4px;
+}
+
+.shuoshuo-location,
+.shuoshuo-mood {
+    font-size: 0.85em;
+    color: var(--shuoshuo-meta-color, #888);
+    margin-left: 12px;
+}
+
+.shuoshuo-location::before {
+    content: '📍 ';
+}
+
+.shuoshuo-mood::before {
+    content: '💭 ';
+}
+
+/* 分页样式 */
+.shuoshuo-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.shuoshuo-pagination button {
+    padding: 8px 16px;
+    border: 1px solid var(--shuoshuo-border-color, #ddd);
+    background: var(--shuoshuo-btn-bg, #fff);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.shuoshuo-pagination button:hover:not(:disabled) {
+    background: var(--shuoshuo-btn-hover-bg, #f5f5f5);
+}
+
+.shuoshuo-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.shuoshuo-pagination .current {
+    background: var(--shuoshuo-primary, #007bff);
+    color: #fff;
+    border-color: var(--shuoshuo-primary, #007bff);
+}
+
+/* 加载状态 */
+.shuoshuo-loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--shuoshuo-loading-color, #999);
+}
+
+.shuoshuo-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--shuoshuo-empty-color, #999);
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+    .shuoshuo-item {
+        --shuoshuo-bg: #1e1e1e;
+        --shuoshuo-author-color: #e0e0e0;
+        --shuoshuo-content-color: #ccc;
+        --shuoshuo-border-color: #333;
+        --shuoshuo-tag-bg: #333;
+        --shuoshuo-tag-color: #aaa;
+    }
+}
